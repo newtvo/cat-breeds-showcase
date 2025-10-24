@@ -247,16 +247,16 @@ export default function BreedDetailPage() {
                 { label: 'Health Issues', value: breed.health_issues },
                 { label: 'Social Needs', value: breed.social_needs },
               ].map(({ label, value }) => (
-                <div key={label} className="bg-white p-4 rounded-xl shadow-lg">
-                  <div className="text-sm text-gray-600 mb-2">{label}</div>
+                <div key={label} className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+                  <div className="text-sm text-gray-600 dark:text-gray-400 mb-2">{label}</div>
                   <div className="flex gap-1">
                     {[...Array(5)].map((_, i) => (
                       <div
                         key={i}
                         className={`h-2 w-full rounded-full ${
-                          i < value
-                            ? 'bg-gradient-to-r from-orange-400 to-amber-400'
-                            : 'bg-gray-200'
+                          value && i < value
+                            ? 'bg-gradient-to-r from-cyan-400 to-blue-500'
+                            : 'bg-gray-200 dark:bg-gray-700'
                         }`}
                       />
                     ))}
@@ -266,34 +266,32 @@ export default function BreedDetailPage() {
             </div>
 
             {/* Additional Info */}
-            <div className="bg-white p-6 rounded-2xl shadow-lg space-y-3">
-              <h3 className="text-lg font-semibold mb-4">Quick Facts</h3>
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 space-y-3">
+              <h3 className="text-lg font-semibold dark:text-gray-100 mb-4">Quick Facts</h3>
               {breed.life_span && (
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Life Span</span>
-                  <span className="font-semibold">{breed.life_span} years</span>
+                  <span className="text-gray-600 dark:text-gray-400">Life Span</span>
+                  <span className="font-semibold dark:text-gray-200">{breed.life_span} years</span>
                 </div>
               )}
               {breed.weight && (
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Weight</span>
-                  <span className="font-semibold">{breed.weight.metric} kg</span>
+                  <span className="text-gray-600 dark:text-gray-400">Weight</span>
+                  <span className="font-semibold dark:text-gray-200">{breed.weight.metric} kg</span>
                 </div>
               )}
               {breed.alt_names && (
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Also Known As</span>
-                  <span className="font-semibold">{breed.alt_names}</span>
+                  <span className="text-gray-600 dark:text-gray-400">Also Known As</span>
+                  <span className="font-semibold dark:text-gray-200">{breed.alt_names}</span>
                 </div>
               )}
-              <div className="flex justify-between">
-                <span className="text-gray-600">Indoor Cat</span>
-                <span className="font-semibold">{breed.indoor ? 'Yes' : 'No'}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Lap Cat</span>
-                <span className="font-semibold">{breed.lap ? 'Yes' : 'No'}</span>
-              </div>
+              {breed.country_code && (
+                <div className="flex justify-between">
+                  <span className="text-gray-600 dark:text-gray-400">Country Code</span>
+                  <span className="font-semibold dark:text-gray-200">{breed.country_code}</span>
+                </div>
+              )}
             </div>
 
             {/* Wikipedia Link */}
